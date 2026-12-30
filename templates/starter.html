@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080" />
+  <title>功能名称 · 一线业务操作指南</title>
+  <style>
+    :root {
+      --blue: #2f6bff;
+      --blue-deep: #1d4ed8;
+      --blue-soft: #eaf1ff;
+      --ink: #1b2433;
+      --muted: #5b677a;
+      --line: #e6edf8;
+      --page: #eef3fb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      background: var(--page);
+      color: var(--ink);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    }
+    .hero {
+      padding: 56px 52px 48px;
+      color: #fff;
+      background: linear-gradient(165deg, #1a4dff 0%, #3d7bff 46%, #79b0ff 100%);
+    }
+    .hero-kicker {
+      display: inline-flex;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.16);
+      font-size: 24px;
+    }
+    .hero h1 { margin-top: 22px; font-size: 64px; line-height: 1.15; }
+    .hero p { margin-top: 16px; font-size: 32px; line-height: 1.45; }
+    .chip {
+      display: inline-flex;
+      margin: 28px 12px 0 0;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.16);
+      font-size: 24px;
+    }
+    .wrap { padding: 28px 44px 56px; }
+    .card {
+      background: #fff;
+      border-radius: 28px;
+      padding: 28px 24px;
+      margin-bottom: 24px;
+    }
+    .nodes-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .nodes-bar { width: 8px; height: 30px; border-radius: 6px; background: var(--blue); }
+    .nodes-head h2 { font-size: 32px; }
+    .legend { margin: 0 0 18px 20px; font-size: 22px; color: var(--muted); }
+    .node-row { display: flex; align-items: center; gap: 10px; }
+    .node {
+      flex: 1;
+      min-height: 78px;
+      border-radius: 18px;
+      background: #f4f6f8;
+      color: #3d4a5c;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: 700;
+    }
+    .node.main { background: linear-gradient(180deg, #4d86ff, #2f6bff); color: #fff; }
+    .arrow { color: #9aa8bc; font-size: 28px; font-weight: 700; }
+    .node-wrap { position: relative; height: 42px; margin: 2px 0 4px; }
+    .node-wrap .rail {
+      position: absolute; top: 0; left: 86px; right: 86px; height: 20px;
+      border-right: 3px solid #9aa8bc; border-bottom: 3px solid #9aa8bc;
+      border-bottom-left-radius: 10px; border-bottom-right-radius: 10px;
+    }
+    .node-wrap .down {
+      position: absolute; left: 74px; top: 16px;
+      color: #9aa8bc; font-size: 26px; font-weight: 700;
+    }
+    .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
+    .flow-item { background: #fff; border-radius: 22px; padding: 20px 16px; min-height: 168px; }
+    .flow-num {
+      width: 42px; height: 42px; border-radius: 14px; background: var(--blue); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700;
+    }
+    .flow-item h3 { margin-top: 14px; font-size: 28px; }
+    .flow-item p { margin-top: 8px; font-size: 20px; color: var(--muted); line-height: 1.45; }
+    .sec-head { display: flex; gap: 16px; margin-bottom: 18px; }
+    .sec-no {
+      width: 64px; height: 64px; border-radius: 20px; color: #fff;
+      background: linear-gradient(180deg, #4d86ff, #2f6bff);
+      display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700;
+    }
+    .sec-head h2 { font-size: 40px; }
+    .sec-head p { margin-top: 8px; font-size: 26px; color: var(--muted); }
+    .step { border: 1px solid var(--line); border-radius: 22px; padding: 22px 20px; margin-top: 16px; background: #fbfdff; }
+    .badge {
+      display: inline-flex; min-width: 78px; height: 40px; padding: 0 12px; border-radius: 999px;
+      background: var(--blue-soft); color: var(--blue-deep); align-items: center; justify-content: center;
+      font-size: 22px; font-weight: 700; margin-right: 12px;
+    }
+    .step h3 { display: inline; font-size: 32px; }
+    .cmd { margin-top: 12px; font-size: 30px; line-height: 1.5; }
+    .shot { width: 720px; margin: 16px auto 0; border-radius: 24px; overflow: hidden; background: #f3f6fb; }
+    .shot img { display: block; width: 100%; }
+    .cap { margin-top: 10px; text-align: center; font-size: 22px; color: var(--muted); }
+    .foot { margin-top: 22px; text-align: center; color: #7b8798; font-size: 22px; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-kicker">二级模块·操作端口</div>
+    <h1>功能名称<br/>一线操作指南</h1>
+    <p>用一句话说明这个功能帮一线解决什么问题。</p>
+    <div class="chip">适用：角色 A</div>
+    <div class="chip">适用：角色 B</div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <div class="nodes-head"><div class="nodes-bar"></div><h2>流程速览</h2></div>
+      <p class="legend">蓝色为本期涉及节点</p>
+      <div class="node-row">
+        <div class="node">1 起点</div><div class="arrow">→</div>
+        <div class="node">2 上一节点</div><div class="arrow">→</div>
+        <div class="node main">3 本期节点</div><div class="arrow">→</div>
+        <div class="node">4 后续节点</div>
+      </div>
+    </section>
+
+    <section class="flow">
+      <div class="flow-item"><div class="flow-num">1</div><h3>阶段一</h3><p>一句动作说明</p></div>
+      <div class="flow-item"><div class="flow-num">2</div><h3>阶段二</h3><p>一句动作说明</p></div>
+      <div class="flow-item"><div class="flow-num">3</div><h3>阶段三</h3><p>一句动作说明</p></div>
+      <div class="flow-item"><div class="flow-num">4</div><h3>阶段四</h3><p>一句动作说明</p></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-head">
+        <div class="sec-no">01</div>
+        <div>
+          <h2>角色：打开页面并操作</h2>
+          <p>路径：按真实 APP 入口填写。</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="badge">步骤 1</span><h3>打开目标页面</h3>
+        <p class="cmd">点击页面上的真实按钮名称，完成这一步。</p>
+        <div class="shot"><!-- 放入真实截图 --></div>
+        <p class="cap">角色视角 · 页面说明</p>
+      </div>
+    </section>
+
+    <p class="foot">功能名称 · 一线业务操作指南 · 预发环境截图</p>
+  </main>
+</body>
+</html>
