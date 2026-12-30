@@ -2,24 +2,37 @@
 
 把真实 APP 截图做成一张 1080px 宽的一线业务操作培训长图。只丢截图也可以开工。
 
-这是一个 Cursor / Grok Build Agent Skill。同事安装后，在对话里丢预发截图，并说「生成一线操作培训长图」即可。
+这是一个 Codex / Cursor / Antigravity / Claude 等主流 Agent 通用 Skill。同事安装后，不用喊 skill 名字。丢预发截图，再说「做这个业务的培训长图」「出一张长图」或「给一线做个操作指南」即可。
 
 ## 安装
 
+把仓库克隆到当前 Agent 的 skills 目录即可，例如：
+
 ```bash
+# Cursor
 git clone https://github.com/moirafe1094-Fe/frontline-training-longimage.git \
   ~/.cursor/skills/frontline-training-longimage
+
+# Codex
+git clone https://github.com/moirafe1094-Fe/frontline-training-longimage.git \
+  ~/.codex/skills/frontline-training-longimage
+
+# Claude
+git clone https://github.com/moirafe1094-Fe/frontline-training-longimage.git \
+  ~/.claude/skills/frontline-training-longimage
 ```
 
-也可以放到当前项目的 `.cursor/skills/frontline-training-longimage/`。
+也可以放到当前项目的 skills 目录，例如 `.cursor/skills/`、`.codex/skills/`、`.claude/skills/` 或 `.agents/skills/`。Antigravity 等其他主流 Agent 同样按该产品的 Skill 目录安装。
 
 ## 怎么用
 
 最短路径：
 
-1. 打开 Cursor 对话
+1. 打开 Agent 对话
 2. 丢入 APP 截图
-3. 输入：`按 frontline-training-longimage 生成一线操作培训长图`
+3. 直接说：`做这个业务的培训长图`、`出一张长图`，或 `给一线做个操作指南`
+
+不用提 skill 名字。
 
 建议同时提供这些信息，图会更准：
 

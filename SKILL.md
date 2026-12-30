@@ -1,6 +1,6 @@
 ---
 name: frontline-training-longimage
-description: Generates a 1080px vertical frontline APP training long image from screenshots, with optional PRD and notes. Use when the user asks for 一线操作指南, 培训长图, 操作培训长图, or drops APP screenshots and wants a finished PNG guide.
+description: Use when the user asks to make a 长图, 培训长图, 操作长图, 业务长图, 一线长图, 上线长图, 宣导长图, 操作指南, or 培训图 for a business feature or APP flow. Also use when they drop APP screenshots and want a vertical training image, even if they never mention the skill name.
 ---
 
 # 一线业务 APP 操作培训长图
@@ -11,9 +11,12 @@ description: Generates a 1080px vertical frontline APP training long image from 
 
 ## 何时使用
 
-- 用户要做一线业务操作培训长图、操作指南、上线宣导图
-- 用户丢来预发或测试环境 APP 截图，要求直接出图
-- 用户给了 PRD 链接或文档，并要求按真实界面做培训图
+用户不用喊 skill 名字。出现下面这类说法就直接按本流程出图：
+
+- 长图、培训长图、操作长图、业务长图、一线长图、上线长图、宣导长图
+- 做这个业务的长图、给一线做个培训图、出一张操作指南
+- 丢来预发或测试环境 APP 截图，要求直接出图
+- 给了 PRD 链接或文档，并要求按真实界面做培训图
 
 不要用本 skill 去做 PRD 评审、飞书手册排版，或凭空画一套假 APP 页面。
 
@@ -108,8 +111,8 @@ scripts/render.sh templates/starter.html /tmp/longimage.png
 
 ## 同事最短用法
 
-1. 把本仓库放到 `~/.cursor/skills/frontline-training-longimage/`，或项目的 `.cursor/skills/frontline-training-longimage/`
+1. 把本仓库放到当前 Agent 的 skills 目录，例如 `~/.cursor/skills/`、`~/.codex/skills/`、`~/.claude/skills/`，或项目内对应目录
 2. 在对话里丢 APP 截图
-3. 说：`按 frontline-training-longimage 生成一线操作培训长图`
+3. 直接说业务需求即可，例如：`做这个业务的培训长图`、`出一张长图`、`给一线做个操作指南`
 
-有 PRD 链接、角色视角、模块名和端口时一起发，图会更准。只发截图也可以先出一版。
+不用提 skill 名字。有 PRD 链接、角色视角、模块名和端口时一起发，图会更准。只发截图也可以先出一版。
